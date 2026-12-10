@@ -382,7 +382,7 @@ const PARTNERS = {
  "微棲所":     {where:"壯圍大福村・大福路一段236巷2径36號", text:"跨世代的棲息地。由社群以自立裝修打造的老屋空間，成為地方家庭聚會、親職分享與移居家庭的支持網絡；2025 年料理教室完工，持續發展農村風土與米食的工作坊。"},
  "圍食堂":     {where:"壯圍美城村・大福路二段335號1樓", text:"宜蘭壯圍的地方食堂，以台式串燒結合壯圍風土料理，隨季節把在地農漁物產做成限定串燒、壯圍鍋物與風土餐桌；也會配合節慶舉辦農友見面會，用食材帶大家認識壯圍。"},
  "牛頭司":     {where:"壯圍大福村・大福路一段122巷21號", text:"耕牛小學堂，以耕牛文化為核心的親子體驗農場。可以餵牛、幫牛梳毛、體驗犁田和牛柴烤爆米花，守護臺灣人與耕牛的共同記憶；窯灶廚房也在這裡，是年節米食與農村共食的空間。"},
- "漁人故事館": {where:"壯圍大福村・壯濱路六段368號", text:"由謝家父子經營。在壯圍養殖漁業因疫病沒落時，他們四處收集種貝，保存台灣九孔的一線生機，如今是東北部專業的九孔苗繁殖場，也養殖白蝦、石斑魚等，並把魚塭化為食魚教育與海洋教育的場域。"},
+ "漁人故事館": {where:"壯圍大福村・壯濱路六段378號", text:"由謝家父子經營。在壯圍養殖漁業因疫病沒落時，他們四處收集種貝，保存台灣九孔的一線生機，如今是東北部專業的九孔苗繁殖場，也養殖白蝦、石斑魚等，並把魚塭化為食魚教育與海洋教育的場域。"},
  "時光窩窩":   {where:"壯圍復興村・壯濱路二段115巷95號", text:"將老屋改造成攝影棚，結合攝影專長，辦理食物攝影、全家福攝影等與影像對話的活動。"},
  "真食感受":   {where:"壯圍大福村・大福路一段236巷2弄36號", text:"2015 年移居壯圍、從自然農法起步的地方食物設計青創團隊，以友善稻米與在地食材做四季米點心與米食餐點教學，也是這次串聯活動的主辦單位。"}
 };
@@ -392,7 +392,7 @@ const ABOUT = "「來壯圍，食過年！慶團圓！」由真食感受米食�
    MYMAP_EMBED：在 Google 我的地圖（My Maps）建立含所有地點的地圖後，貼上「嵌入」網址（https://www.google.com/maps/d/embed?mid=...） */
 const MYMAP_EMBED = "";
 const PLACES = [
- {name:"漁人故事館", q:"宜蘭縣壯圍鄉大福村壯濱路六段368號", ad:"壯圍鄉大福村壯濱路六段368號", evs:["e0109","e0130"]},
+ {name:"漁人故事館", q:"宜蘭縣壯圍鄉大福村壯濱路六段378號", nav:"https://maps.app.goo.gl/E3YVLGgoyuRRVxYC8", ad:"壯圍鄉大福村壯濱路六段378號", evs:["e0109","e0130"]},
  {name:"牛頭司・窯灶廚房", q:"宜蘭縣壯圍鄉大福村大福路一段122巷21號", ad:"壯圍鄉大福村大福路一段122巷21號", evs:["e0109","e0122","e0123","e0131"]},
  {name:"微棲所", q:"宜蘭縣壯圍鄉大福村大福路一段236巷2径36號", ad:"壯圍鄉大福村大福路一段236巷2径36號", evs:["e0122","e0123"]},
  {name:"圍食堂", q:"宜蘭縣壯圍鄉美城村大福路二段335號", ad:"壯圍鄉美城村大福路二段335號1樓", evs:["e0130"]},
@@ -608,7 +608,7 @@ const gembed = q => "https://maps.google.com/maps?q=" + encodeURIComponent(q) + 
 let mapOn = 0;
 function showPlace(i){ if(MYMAP_EMBED) return; mapOn=i; const f=$("mframe").querySelector("iframe"); if(f) f.src=gembed(PLACES[i].q);
   $("places").querySelectorAll("li").forEach((li,j)=>li.classList.toggle("on", j===i)); }
-$("places").innerHTML = PLACES.map((p,i)=>`<li data-pi="${i}" tabindex="0" role="button" aria-label="在地圖上看 ${esc(p.name)}" class="${!MYMAP_EMBED&&i===0?"on":""}"><b>${esc(p.name)}</b><span class="ad">${esc(p.ad)}</span><span class="ds">${p.evs.map(id=>{const e=byId(id),ax=AXES[e.axis];return `<span style="--c:${ax.c};--t:${ax.t}">${esc(e.date)} ${esc(e.dishName)}</span>`;}).join("")}</span><a href="${gmap(p.q)}" target="_blank" rel="noopener">開啟導航</a></li>`).join("");
+$("places").innerHTML = PLACES.map((p,i)=>`<li data-pi="${i}" tabindex="0" role="button" aria-label="在地圖上看 ${esc(p.name)}" class="${!MYMAP_EMBED&&i===0?"on":""}"><b>${esc(p.name)}</b><span class="ad">${esc(p.ad)}</span><span class="ds">${p.evs.map(id=>{const e=byId(id),ax=AXES[e.axis];return `<span style="--c:${ax.c};--t:${ax.t}">${esc(e.date)} ${esc(e.dishName)}</span>`;}).join("")}</span><a href="${esc(p.nav||gmap(p.q))}" target="_blank" rel="noopener">開啟導航</a></li>`).join("");
 $("places").addEventListener("click", ev=>{ if(ev.target.closest("a")) return; const li=ev.target.closest("[data-pi]"); if(li) showPlace(+li.dataset.pi); });
 $("places").addEventListener("keydown", ev=>{ const li=ev.target.closest("[data-pi]"); if(li && ev.target===li && (ev.key==="Enter"||ev.key===" ")){ ev.preventDefault(); showPlace(+li.dataset.pi); } });
 $("mframe").innerHTML = MYMAP_EMBED
