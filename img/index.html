@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 來壯圍.ᐟ 慶團圓.ᐟ 過好年🧨</title>
+<meta name="claude:search" content="壯圍歲末串聯活動的互動宣傳網頁雛形：全家圍坐團圓圓桌的插畫，桌上七張活動照片各代表一場一月活動，點選照片即翻開活動卡片，可依食魚、金柑、新春手作、農村米食四個主軸篩選。下方附活動總表與「點菜」小互動：選魚、菜、粿或想先動手，就排出一張自己的年菜單。風格為米色底、溫暖手繪插畫的活動頁。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/taipei-sans-tc@0.1.1/dist/Regular/TaipeiSansTCBeta-Regular.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/taipei-sans-tc@0.1.1/dist/Bold/TaipeiSansTCBeta-Bold.css">
+<style>
+/* VOICE: 熱鬧、溫暖的年節邀請，像鄉里辦桌的菜單
+   IDEA: 一張俯視的團圓圓桌，七道菜＝七場活動，點盤子＝翻開菜單卡
+   PICTURE: 主視覺插畫圓桌（全家圍桌），七張活動照片圓片＝可點的菜
+   COLOUR and TYPE: 春紅主色、白盤、品牌標準色：主色藏青 #3a5b74 與橘 #e5844c；四軸＝橘／金 #eaba55／橄欖綠 #a1ae47／磚紅 #b3312d；台北黑體（Taipei Sans TC）標題與內文
+   LAYOUT: 首屏＝標題列＋圓桌＋活動卡；下接總表與點菜單 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1110);--ink:light-dark(#2a1a17,#f6ece8);--soft:light-dark(#6d5a55,#c9b6b0);--line:light-dark(#efe2dc,#3a2a27);--red:#b3312d;--orange:#e5844c;--navy:#3a5b74;--sky:#72b8d1;--deep:light-dark(#3a5b74,#22384a);--card:light-dark(#fff,#241816);--sea:#e5844c;--field:#eaba55;--luck:#b3312d;--stove:#a1ae47;--cream:#fdf2dc;--t-sea:light-dark(#b9582a,#f0a57a);--t-field:light-dark(#96701c,#eec777);--t-luck:light-dark(#b3312d,#e77b74);--t-stove:light-dark(#66711f,#bfca6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Taipei Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:inherit;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.plate:focus-visible{outline:3px solid #f5b400;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--cream);color:#3a5b74;padding-bottom:0;padding-top:8px}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"intro intro" "fig card";gap:12px clamp(20px,3vw,44px);align-items:start;padding-bottom:clamp(24px,3vw,40px)}
+.intro{grid-area:intro;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.intro p{flex:0 1 auto}.fig{grid-area:fig;align-self:center}.card{grid-area:card;align-self:center}
+.topbar{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hero h1{margin:0;line-height:0}
+.hero h1 img{width:min(440px,82vw);height:auto}
+.hero .logo{width:clamp(130px,16vw,190px);height:auto;display:block;margin-left:auto}
+.hero p{margin:0;color:#5a4a3c;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.chip{min-height:40px;padding:6px 12px;font-size:14px;border-radius:99px;border:2px solid #3a5b7433;background:#fff8;color:#3a5b74;display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:#3a5b74;color:#fff;border-color:#3a5b74}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "fig" "card"}}
+.fig{position:relative;container-type:inline-size;aspect-ratio:1200/1087;width:100%;max-width:760px;margin:0 auto}
+@media(max-width:600px){.fig{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px))}}
+.fig>.bg{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%);mask-composite:intersect}
+.center{position:absolute;left:50.64%;top:48.18%;transform:translate(-50%,-50%);width:22%;display:flex;flex-direction:column;align-items:center;gap:.6cqw;color:#fff;text-align:center;pointer-events:none}
+.center img{width:42%;height:auto}
+.center b{font-size:2.5cqw;line-height:1.3;letter-spacing:.04em;text-shadow:0 1px 4px #7a3a1266}
+.center small{font-size:1.5cqw;opacity:.9}
+.plate::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:2px solid #fff;opacity:0;animation:ping 2.4s ease-out infinite;animation-delay:calc(var(--i)*.3s);pointer-events:none}
+.fig.touched .plate::after{display:none}
+@keyframes ping{0%{transform:scale(.9);opacity:.8}70%,100%{transform:scale(1.25);opacity:0}}
+.plate{position:absolute;width:13.78%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.plate img{width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 6px 10px #6b2e0f55;outline:0 solid var(--c);transition:transform .35s cubic-bezier(.34,1.4,.64,1),opacity .3s ease,outline-width .25s ease}
+.plate:hover img{transform:scale(1.06)}
+.plate.on img{transform:scale(1.12);outline-width:5px}
+.plate.dim img{opacity:.3;transform:scale(.92)}
+.plate:focus-visible{outline:3px solid #f5b400;outline-offset:4px}
+.card>*{animation:rise .32s cubic-bezier(.2,.7,.3,1) both}
+.card>:nth-child(2){animation-delay:.03s}.card>:nth-child(n+3){animation-delay:.06s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,30px);box-shadow:0 18px 40px #0004;border-top:10px solid var(--c,var(--red))}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:700;color:var(--t)}
+.tag img{width:34px;height:34px;object-fit:contain}
+.card h2{font-size:clamp(24px,2.6vw,32px);margin:8px 0 4px}
+.when{font-size:18px;font-weight:700;color:var(--soft);white-space:nowrap}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0;font-size:15px}
+.meta dt{color:var(--soft)}.meta dd{margin:0}
+.sched{list-style:none;margin:0;padding:12px 0 0;border-top:1px dashed var(--line);font-size:15px}
+.sched li{display:grid;grid-template-columns:7.6em 1fr;gap:8px;padding:3px 0}
+.sched b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:99px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border:0}
+.nav{min-height:44px;min-width:44px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.note{font-size:13px;color:var(--soft)}
+.endtag{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;background:#7b6a63;color:#fff;font-size:12px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.plate.ended img{filter:grayscale(1);opacity:.6}
+.plate .endlbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);background:#7b6a63;color:#fff;font-size:max(11px,1.6cqw);font-weight:700;padding:.2em .7em;border-radius:99px;pointer-events:none;white-space:nowrap}
+.btn.ended{background:#b8aca6;cursor:default}
+
+</style>
+<style>
+.mast{position:fixed;top:0;left:0;right:0;z-index:20;padding:clamp(18px,3vw,36px) max(5vw,16px) 34px;background:linear-gradient(to bottom,#fdf2dc 0,#fdf2dc calc(100% - 34px),#fdf2dc00 100%);transition:padding .35s ease}
+.mast .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px 18px}
+.mast h1{margin:0;line-height:0;flex:none}
+.mast h1 a{display:block;line-height:0}
+.mast h1 img{width:min(440px,56vw);height:auto;transition:width .35s ease}
+.mast .logo{width:clamp(96px,16vw,190px);height:auto;margin-left:auto;flex:none;transition:width .35s ease}
+.mast nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;opacity:0;visibility:hidden;transition:opacity .3s}
+.mast nav::-webkit-scrollbar{display:none}
+.mast nav a{flex:none;padding:8px 11px;border-radius:99px;color:#3a5b74;text-decoration:none;font-size:15px;white-space:nowrap}
+.mast nav a:hover{background:#3a5b7414}
+.mast .go{flex:none;display:none;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;background:#e5844c;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 4px 10px #e5844c40}
+.mast .go b{background:#fff;color:#c4612b;border-radius:99px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.mast.small{padding:8px max(5vw,16px) 22px;background:linear-gradient(to bottom,#fdf2dc 0,#fdf2dc calc(100% - 22px),#fdf2dc00 100%)}
+.mast.small h1 img{width:150px}
+.mast.small .logo{width:92px;margin-left:0}
+.mast.small nav{opacity:1;visibility:visible}
+.mast.small .go{display:inline-flex}
+@media(max-width:700px){.mast.small h1 img{width:112px}.mast.small .logo{display:none}.mast nav a{padding:8px 8px;font-size:14px}}
+@media(max-width:420px){.mast.small nav{display:none}.mast.small .go{margin-left:auto}}
+#mastsp{height:180px;background:#fdf2dc}
+</style>
+<header class="mast" id="mast">
+ <div class="in">
+  <h1><a href="#top"><img src="img/title.webp" alt="2027 01.09（六）～01.31（日）來壯圍！慶團圓！" width="900" height="263"></a></h1>
+  <nav aria-label="頁面導覽"><a href="#top">團圓桌</a><a href="#axesec">魚米迎春</a><a href="#gallery">年味小旅行</a><a href="#order">點菜報名</a><a href="#map">地圖</a></nav>
+  <a class="go" href="#order">年菜單 <b id="navcount">0</b></a>
+  <img class="logo" src="img/logo.webp" alt="壯圍十八島 Zhuangwei Sip Pat Lah" width="520" height="141">
+ </div>
+</header>
+<div id="mastsp" aria-hidden="true"></div>
+<section class="band hero" id="top">
+ <div class="wrap stage">
+  <div class="intro">
+   <p>食魚、呷菜、做粿、寫春聯🧧一月來壯圍，跟在地夥伴一起把年過得熱熱鬧鬧✨️ 點桌上的菜，挑你想參加的那一場吧.ᐟ</p>
+   <div class="chips" id="chips" role="group" aria-label="依主軸篩選"></div>
+  </div>
+  <div class="fig" id="table" role="group" aria-label="團圓圓桌，七道菜各代表一場活動"></div>
+  <article class="card" id="card" aria-live="polite"></article>
+ </div>
+</section>
+
+<style>
+.list h2{font-size:clamp(28px,3.4vw,40px)}
+.list .sub{color:var(--soft);margin:6px 0 20px}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.axis{border-radius:16px;border:1px solid var(--line);padding:18px 20px;border-top:8px solid var(--c)}
+.axis h3{font-size:24px;color:var(--t);line-height:0}.axis h3 img{height:44px;width:auto;max-width:100%}
+.axis p{margin:4px 0 10px;font-size:14px;color:var(--soft)}
+.axis button{display:grid;grid-template-columns:4.2em 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:var(--ink);min-height:44px}
+.axis button b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis button:hover span{text-decoration:underline}
+</style>
+<section class="band list" id="axesec">
+ <div class="wrap">
+  <h2>魚米迎春.ᐟ</h2>
+  <p class="sub">從漁塭的魚、田裡的米，到金柑入菜與親手做的祝福，一起圍桌迎新春。</p>
+  <div class="axes" id="axes"></div>
+ </div>
+</section>
+
+<style>
+.gal h2{font-size:clamp(28px,3.4vw,40px)}
+.gal .sub{color:var(--soft);margin:6px 0 18px}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.galnav{display:flex;gap:8px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.gcard{flex:0 0 min(78vw,280px);scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);padding:0;transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}
+.gcard.ended .ph img.p{filter:grayscale(1);opacity:.6}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 12px 24px #0001}
+.gcard .ph{background:color-mix(in srgb,var(--c) 22%,var(--cream));aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.gcard .ph img.p{width:62%;aspect-ratio:1;border-radius:50%;box-shadow:0 8px 16px #6b2e0f33}
+.gcard .ph img.i{position:absolute;right:12px;bottom:10px;width:44px;height:44px;object-fit:contain}
+.gcard .tx{padding:14px 16px 18px;display:grid;gap:4px}
+.gcard .d{font-weight:700;color:var(--t);font-size:14px}
+.gcard h3{font-size:18px;line-height:1.35}
+.gcard .more{font-size:14px;color:var(--soft);margin-top:6px}
+.gcard.about .ph{background:#3a5b74}
+.gcard.about .ph img.p{width:46%;border-radius:0;box-shadow:none;aspect-ratio:auto}
+dialog{border:0;padding:0;border-radius:20px;width:min(720px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 30px 60px #0005}
+dialog::backdrop{background:#2a1a1799}
+dialog[open]{animation:rise .3s cubic-bezier(.2,.7,.3,1)}
+.dl{display:grid}
+.dhead{background:color-mix(in srgb,var(--c) 22%,var(--cream));padding:20px 22px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;position:sticky;top:0;z-index:1;padding-right:72px}
+.dhead img{width:96px;height:96px;border-radius:50%}
+.dhead h2{font-size:clamp(20px,3vw,26px);color:#2a1a17}
+.dhead .d{font-weight:700;color:#3a5b74}
+.dbody{padding:18px 22px 22px}
+.dbody h3{font-size:18px;margin:20px 0 8px}
+.lead{margin:0 0 4px}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;border-top:1px dashed var(--line);padding:12px 0}
+.pt b{font-size:16px}.pt span{font-size:13px;color:var(--soft)}
+.pt p{grid-column:1/-1;margin:2px 0 0;font-size:15px}
+.pt p.todo{color:var(--soft);font-style:italic}
+.close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2a1a17;font-size:22px;box-shadow:0 2px 8px #0002}
+.dfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.dnav{display:flex;gap:8px;align-items:center;margin-left:auto;white-space:nowrap}
+@media(max-width:520px){.dhead{grid-template-columns:64px 1fr}.dhead img{width:64px;height:64px}}
+</style>
+<section class="band gal" id="gallery">
+ <div class="wrap">
+  <div class="galhead">
+   <div><h2>七場年味小旅行</h2><p class="sub">左右滑動，看看每一場會去哪裡、做什麼，也認識帶路的在地夥伴。</p></div>
+   <div class="galnav"><button class="nav" type="button" id="gprev" aria-label="上一張">‹</button><button class="nav" type="button" id="gnext" aria-label="下一張">›</button></div>
+  </div>
+  <div class="track" id="track"></div>
+ </div>
+</section>
+<dialog id="detail" aria-labelledby="dtitle"><button class="close" type="button" id="dclose" aria-label="關閉">×</button><div id="dcontent"></div></dialog>
+
+<style>
+.order{background:light-dark(#fbf1dd,#22190f)}
+.order h2{font-size:clamp(28px,3.4vw,40px)}
+.order .sub{color:var(--soft);margin:6px 0 20px}
+.olay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);align-items:start}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick{position:relative;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;text-align:left;min-height:96px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);transition:border-color .2s,transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}
+.pick img{width:64px;height:64px;object-fit:contain}
+.pick strong{display:block;font-size:22px}
+.pick span{font-size:14px;color:var(--soft)}
+.pick:hover{transform:translateY(-2px)}
+.pick[aria-pressed=true]{border-color:var(--orange);box-shadow:0 0 0 3px #e5844c33}
+.pick[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.slip{--ink:#2a1a17;--soft:#6d5a55;--line:#e3cdb3;--card:#fffaf1;color:#2a1a17;background:#fffaf1;border:1.5px dashed #c99a6b;border-radius:12px;padding:24px 22px 18px;box-shadow:0 10px 30px #8a4b2a14;position:relative}
+.slip .stamp{position:absolute;top:-14px;right:14px;width:62px;height:62px;border-radius:50%;border:2px solid #b3312d;color:#b3312d;background:#fffaf1;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;transform:rotate(-12deg)}
+.slip .stamp b{display:block;font-size:22px}
+.slip li .no{display:block;font-size:12px;color:#b9582a;font-weight:700}
+.slip h3{font-size:22px;padding-right:64px}
+.slip h3 small{display:none}
+.slip h3 small{font-size:14px;color:var(--soft);font-weight:400;white-space:nowrap}
+.slip ol{list-style:none;margin:12px 0 0;padding:0}
+.slip li{display:grid;grid-template-columns:5.4em 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dotted #c99a6b;animation:rise .3s cubic-bezier(.2,.7,.3,1) both}
+.slip li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.slip li em{display:block;font-style:normal;font-size:13px;color:var(--t)}
+.slip li button{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.empty{color:var(--soft);padding:16px 0 6px;margin:0}
+.bill{margin-top:12px;padding-top:10px;border-top:2px solid var(--line);display:grid;gap:4px;font-size:15px}
+.bill div{display:flex;justify-content:space-between;gap:12px}
+.bill b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bill .tot{font-size:18px;font-weight:700}
+.bill .off{color:var(--t-sea)}
+.nudge{margin-top:8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--orange) 14%,transparent);font-size:14px}
+.mem{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px;min-height:32px}
+.mem input{width:18px;height:18px;accent-color:var(--navy)}
+.formhint{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--navy) 9%,transparent);font-size:14px;line-height:1.5}
+.formhint b{display:block;margin-top:4px;font-weight:700}
+.slipcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.ghost{min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink)}
+@media(max-width:760px){.olay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.menu{grid-template-columns:minmax(0,1fr)}}
+.mcol{display:grid;gap:14px}
+.mlabel{font-size:14px;font-weight:700;color:var(--soft);margin:4px 0 -4px}
+.menu .pick{min-height:72px;padding:10px 12px;grid-template-columns:44px 1fr}
+.menu .pick img{width:44px;height:44px}
+.menu .pick strong{font-size:18px}
+.dishes{display:grid;gap:8px}
+.dish{position:relative;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:64px;transition:border-color .2s,box-shadow .2s}
+.dish img{width:52px;height:52px;border-radius:50%}
+.dish b{display:block;font-size:14px;color:var(--t)}
+.dish span{font-size:15px;line-height:1.35}
+.dish .pr{font-size:14px;color:var(--soft);white-space:nowrap;text-align:right}
+.dish .ck{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);margin-left:auto;margin-top:4px;color:#fff;font-size:14px;font-weight:700}
+.dish.ended{opacity:.6;cursor:not-allowed}.dish.ended img{filter:grayscale(1)}
+.dish[aria-pressed=true]{border-color:var(--orange);box-shadow:0 0 0 3px #e5844c26}
+.dish[aria-pressed=true] .ck{background:var(--orange);border-color:var(--orange)}
+.slip li .rm{min-width:40px;padding:6px 10px}
+.slip.flash{animation:flash .8s ease}
+@keyframes flash{30%{box-shadow:0 0 0 6px #e5844c66}}
+@media(min-width:761px){.slip{position:sticky;top:16px}}
+</style>
+<section class="band order" id="order">
+ <div class="wrap">
+  <h2>這次過年，你想吃什麼？</h2>
+  <p class="sub">像在辦桌點菜一樣，想吃哪一道就點哪一道（歡迎多點幾道👏），一邊排出專屬於你的壯圍年菜單。</p>
+  <div class="olay">
+   <div class="mcol">
+    <div class="dishes" id="dishes" role="group" aria-label="七道菜"></div>
+   </div>
+   <aside class="slip" id="slipbox" aria-live="polite">
+    <div class="stamp" aria-hidden="true"><span><b id="stampn">0</b>道菜</span></div>
+    <h3>我的壯圍年菜單 <small id="count">0 道</small></h3>
+    <div id="slip"></div>
+    <div id="bill"></div>
+    <div class="slipcta"><a class="btn" id="signup" style="background:#b3312d" href="https://forms.gle/g5Gnrs1Xdq9RaafY9" target="_blank" rel="noopener">用這份年菜單報名</a><button class="ghost" id="copy" type="button">複製我的年菜單</button><button class="ghost" id="clear" type="button">重新點菜</button><span class="note" id="copied"></span></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<style>
+.map h2{font-size:clamp(28px,3.4vw,40px)}
+.map .sub{color:var(--soft);margin:6px 0 18px}
+.mlay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,32px);align-items:start}
+.mframe{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--sky) 18%,var(--cream));border:1px solid var(--line)}
+.mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft);font-size:15px}
+.mempty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.places{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.places li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.places b{font-size:17px}
+.places .ad{grid-column:1;font-size:14px;color:var(--soft)}
+.places .ds{grid-column:1;display:flex;flex-wrap:wrap;gap:6px}
+.places .ds span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--t);white-space:nowrap}
+.places a{grid-column:2;grid-row:1/4;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:99px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.mlay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band map" id="map">
+ <div class="wrap">
+  <h2>活動地點地圖</h2>
+  <p class="sub">七場活動散落在壯圍的村落裡，出發前先看看怎麼走。</p>
+  <div class="mlay">
+   <div class="mframe" id="mframe"></div>
+   <ul class="places" id="places"></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer p{margin:0;font-size:14px;color:var(--soft)}
+footer .credit{margin-top:18px;font-size:12px;letter-spacing:.04em;opacity:.85}
+footer .credit a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.credits{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 14px;font-size:14px}
+.credits dt{font-weight:700;color:var(--ink)}
+.credits dd{margin:0;color:var(--soft)}
+@media(max-width:520px){.credits{grid-template-columns:minmax(0,1fr);gap:2px}.credits dd{margin-bottom:8px}}
+</style>
+<footer class="band"><div class="wrap">
+ <dl class="credits">
+  <dt>指導單位</dt><dd>國家發展委員會、宜蘭縣政府（蘭陽老屋新生命串聯活動推廣）</dd>
+  <dt>主辦單位</dt><dd>真食感受米食工作坊</dd>
+  <dt>協辦單位</dt><dd>壯圍十八島、牛頭司耕牛小學堂、社團法人宜蘭縣微圍共創土地教育協會</dd>
+  <dt>壯圍老屋合作單位</dt><dd>漁人故事館、圍食堂、微棲所、時光窩窩、很美咖啡廳、藏甜</dd>
+ </dl>
+ <p>日期、地點與費用以正式公告及報名表單為準。</p>
+ <p class="credit">visual &amp; web design by <a href="https://midorinolab.com" target="_blank" rel="noopener">midorino lab.</a></p>
+</div></footer>
+
+<style>
+/* 區塊之間的漸層過渡：每一區從上一區的底色漸變到自己的底色 */
+:root{--c-hero:#fdf2dc;--c-list:var(--bg);--c-gal:light-dark(#fbebe5,#2a1714);--c-order:light-dark(#fbf1dd,#22190f);--c-map:var(--bg);--c-foot:light-dark(#fdf2dc,#1f1712);--fade:clamp(90px,14vw,180px)}
+.band.list{background:linear-gradient(to bottom,var(--c-hero) 0,var(--c-list) var(--fade))}
+.band.gal{background:linear-gradient(to bottom,var(--c-list) 0,var(--c-gal) var(--fade))}
+.band.order{background:linear-gradient(to bottom,var(--c-gal) 0,var(--c-order) var(--fade))}
+.band.map{background:linear-gradient(to bottom,var(--c-order) 0,var(--c-map) var(--fade))}
+footer.band{border-top:0;background:linear-gradient(to bottom,var(--c-map) 0,var(--c-foot) var(--fade))}
+</style>
+<script>
+{
+/* ========= 【修改內容請改這裡】 =========
+   AXES：四個主軸（名稱、說明、顏色）
+   EVENTS：七場活動；dish 對應桌上的菜色圖示
+   FORM_URL：報名表單網址（所有報名按鈕都連到同一份表單，使用者在表單中勾選場次） */
+const FORM_URL = "https://forms.gle/g5Gnrs1Xdq9RaafY9";
+/* 活動結束標示：過了活動當天，會自動標示「已結束」並停止加入年菜單（依瀏覽者裝置的日期）
+   TEST_TODAY：想預覽效果時填日期，例如 "2027-01-11"；正式上線請保持空白 */
+const TEST_TODAY = "";
+const pad2 = n => String(n).padStart(2,"0");
+const todayStr = () => { if(TEST_TODAY) return TEST_TODAY; const d=new Date(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+const isEnded = e => { const [m,d]=e.date.split("/").map(Number); return todayStr() > `2027-${pad2(m)}-${pad2(d)}`; };
+const ENDTAG = `<span class="endtag">已結束</span>`;
+const AXES = {
+  sea:   {name:"親子海鮮料理", plan:"食魚與海鮮料理", label:"ax_sea", c:"var(--sea)", t:"var(--t-sea)",   desc:"從漁塭到年菜桌，認識壯圍的食魚文化。"},
+  field: {name:"金柑料理小聚", plan:"金柑風土料理", label:"ax_field", c:"var(--field)", t:"var(--t-field)", desc:"走進蘭陽金柑產地，金柑入菜迎大吉。"},
+  luck:  {name:"新春祈福手作", plan:"新春手作與年節文化", label:"ax_luck", c:"var(--luck)", t:"var(--t-luck)",  desc:"寫春聯、編稻草龜，親手做出年節的祝福。"},
+  stove: {name:"窯灶親子廚房", plan:"農村米食與共食", label:"ax_stove", c:"var(--stove)", t:"var(--t-stove)", desc:"年糕、發粿、湯圓，在窯灶旁一起共食。"}
+};
+const EVENTS = [
+ {id:"e0109",partners:["壯圍十八島","漁人故事館","牛頭司"],intro:"",date:"1/9",wd:"六",axis:"sea",dish:"shrimp",dishName:"鮮蝦燒賣",
+  title:"漁人故事館｜漁塭導覽・親子海鮮料理",host:"壯圍十八島",place:"漁人故事館、牛頭司",teacher:"政佐、月真",
+  sched:[["09:45–10:00","集合與報到"],["10:00–11:30","漁人故事館 食漁體驗導覽（海蝦篇）"],["11:30–12:00","大福植物散步走讀"],["12:30–13:30","牛頭司 親子共食：大灶海鮮米粉湯"],["13:30–14:30","料理手作：鮮蝦燒賣"]]},
+ {id:"e0110",partners:["微棲所","時光窩窩"],intro:"過年期間最有氛圍的，莫過於寫春聯。在老屋裡寫一張自己的春聯，迎接羊年到來。",date:"1/10",wd:"日",axis:"luck",dish:"couplet",dishName:"春聯",
+  title:"微棲所｜2027 羊眉吐氣，創意寫春聯",host:"微棲所",place:"時光窩窩（待確認）",teacher:"寫字的人",
+  sched:[["14:00–15:00","書法講座分享會（大人限定）"],["","創意寫春聯活動"]]},
+ {id:"e0120",partners:["圍食堂"],intro:"過年正是宜蘭金柑的盛產期。走訪產地，再一起動手做創意金柑料理與點心，營造過年的吉利氛圍。",date:"1/20",wd:"三",axis:"field",dish:"kumquat",dishName:"金柑",
+  title:"圍食堂｜金柑產地小旅行：金柑料理聚會",host:"圍食堂",place:"礁溪林美 蘭陽金柑產地",teacher:"姿綺、金柑姊",
+  sched:[["09:45–10:00","集合與報到"],["10:00–11:30","蘭陽金柑產地導覽"],["11:30–12:30","料理共煮：金柑料理製作（含 1 份午餐）"],["12:30–14:30","親子共食"]]},
+ {id:"e0122",partners:["壯圍十八島","微棲所","牛頭司"],intro:"透過蒸煮年節米食，讓親子認識過年的米食文化與農村的年節氛圍。",date:"1/22",wd:"五",axis:"stove",dish:"cake",dishName:"年糕發粿",
+  title:"歲末手作小旅行：新春手作點心（紅豆年糕＆發粿）",host:"壯圍十八島",place:"微棲所、牛頭司",teacher:"育婷、月真",
+  sched:[["09:45–10:00","集合與報到"],["10:00–11:30","微棲所 料理教學與食材介紹｜手作紅豆年糕＆發粿"],["11:30–12:00","補天宮 大福散步走讀"],["12:30–14:30","牛頭司 親子共食、餵牛體驗"]]},
+ {id:"e0123",partners:["微棲所","牛頭司"],intro:"",date:"1/23",wd:"六",axis:"luck",dish:"turtle",dishName:"稻草龜",
+  title:"歲末手作小旅行：稻草的祝福（稻草龜＆紅龜粿）",host:"微棲所",place:"微棲所、牛頭司",teacher:"阿斐、月真",
+  sched:[["09:45–10:00","集合與報到"],["10:00–11:30","微棲所 歲末祝福｜手作稻草龜"],["11:30–12:30","窯灶廚房｜手作紅龜粿"],["12:30–14:30","牛頭司 親子共食、餵牛體驗"]]},
+ {id:"e0130",partners:["壯圍十八島","漁人故事館","圍食堂"],intro:"",date:"1/30",wd:"六",axis:"sea",dish:"abalone",dishName:"鮑魚",
+  title:"親子年菜共煮｜鮑魚的故鄉：親子年菜海鮮料理",host:"壯圍十八島",place:"漁人故事館、圍食堂",teacher:"政佐",
+  sched:[["09:45–10:00","集合與報到"],["10:00–11:30","漁人故事館 食漁體驗導覽（鮑魚篇）"],["11:30–12:00","店仔川 美城散步走讀"],["12:30–14:30","圍食堂 親子年菜共煮：魷魚螺肉蒜、三杯鮑魚"]]},
+ {id:"e0131",partners:["牛頭司"],intro:"冬天在窯灶旁生一把火，一邊取暖、一邊蒸煮，認識年節米食，也聽聽農村過年的料理記憶。",date:"1/31",wd:"日",axis:"stove",dish:"tangyuan",dishName:"彩色湯圓",
+  title:"窯灶廚房親子料理｜柴燒創意彩色湯圓",host:"牛頭司",place:"牛頭司",teacher:"育婷、牧村",
+  sched:[["09:45–10:00","集合與報到"],["10:00–11:30","彩色蔬果與顏色介紹、湯圓染色收集"],["11:30–12:30","手作彩色湯圓、柴燒生火"],["12:30–14:30","親子共食、餵牛體驗"]]}
+];
+/* 社群夥伴介紹：依 2024 事業單位展版與 2026/11/19 介紹簡報改寫，請各單位確認；空白者待提供 */
+const PARTNERS = {
+ "壯圍十八島": {where:"壯圍美城村・大福路二段335號3樓", text:"2016 年從一場島內移居開始，名字取自臺語「十八骰仔」，帶著擲骰子般的勇氣在壯圍落地生根。以空間實驗、風土餐桌、土地教育與社群行動四個方向，和在地家庭一起打造「微圍共創聚落」的生活品牌；也與牛頭司合作蓋起窯灶廚房。"},
+ "微棲所":     {where:"壯圍大福村", text:"跨世代的棲息地。由社群以自立裝修打造的老屋空間，成為地方家庭聚會、親職分享與移居家庭的支持網絡；2025 年料理教室完工，持續發展農村風土與米食的工作坊。"},
+ "圍食堂":     {where:"壯圍美城村・大福路二段335號1樓", text:"宜蘭壯圍的地方食堂，以台式串燒結合壯圍風土料理，隨季節把在地農漁物產做成限定串燒、壯圍鍋物與風土餐桌；也會配合節慶舉辦農友見面會，用食材帶大家認識壯圍。"},
+ "牛頭司":     {where:"壯圍大福村・大福路一段122巷21號", text:"耕牛小學堂，以耕牛文化為核心的親子體驗農場。可以餵牛、幫牛梳毛、體驗犁田和牛柴烤爆米花，守護臺灣人與耕牛的共同記憶；窯灶廚房也在這裡，是年節米食與農村共食的空間。"},
+ "漁人故事館": {where:"壯圍大福村・壯濱路六段368號", text:"由謝家父子經營。在壯圍養殖漁業因疫病沒落時，他們四處收集種貝，保存台灣九孔的一線生機，如今是東北部專業的九孔苗繁殖場，也養殖白蝦、石斑魚等，並把魚塭化為食魚教育與海洋教育的場域。"},
+ "時光窩窩":   {where:"壯圍復興村・公館老街", text:"將老屋改造成攝影棚，結合攝影專長，辦理食物攝影、全家福攝影等與影像對話的活動。"},
+ "真食感受":   {where:"壯圍大福村・大福路一段236巷2弄36號", text:"2015 年移居壯圍、從自然農法起步的地方食物設計青創團隊，以友善稻米與在地食材做四季米點心與米食餐點教學，也是這次串聯活動的主辦單位。"}
+};
+const ABOUT = "「來壯圍，食過年！慶團圓！」由真食感受米食工作坊主辦，串聯壯圍在地的社群夥伴，以過年的節慶感、節令的儀式感與風土的季節感，邀請大家走進壯圍的村落與餐桌。";
+
+/* 活動地點：q 是送給 Google 地圖搜尋的地址或名稱；note 標示待確認
+   MYMAP_EMBED：在 Google 我的地圖（My Maps）建立含所有地點的地圖後，貼上「嵌入」網址（https://www.google.com/maps/d/embed?mid=...） */
+const MYMAP_EMBED = "";
+const PLACES = [
+ {name:"漁人故事館", q:"宜蘭縣壯圍鄉大福村壯濱路六段368號", ad:"壯圍鄉大福村壯濱路六段368號", evs:["e0109","e0130"]},
+ {name:"牛頭司・窯灶廚房", q:"宜蘭縣壯圍鄉大福村大福路一段122巷21號", ad:"壯圍鄉大福村大福路一段122巷21號", evs:["e0109","e0122","e0123","e0131"]},
+ {name:"微棲所", q:"微棲所 宜蘭縣壯圍鄉大福村", ad:"壯圍鄉大福村（詳細地址待補）", evs:["e0122","e0123"]},
+ {name:"圍食堂", q:"宜蘭縣壯圍鄉美城村大福路二段335號", ad:"壯圍鄉美城村大福路二段335號1樓", evs:["e0130"]},
+ {name:"時光窩窩", q:"時光窩窩 宜蘭縣壯圍鄉公館", ad:"壯圍鄉復興村公館老街（詳細地址待補）", evs:["e0110"]},
+ {name:"蘭陽金柑產地", q:"宜蘭縣礁溪鄉林美村", ad:"礁溪鄉林美村（集合地點待補）", evs:["e0120"]}
+];
+
+/* 報名費與優惠（依報名表單說明）：PRICE 未填的場次以 null 表示；DISCOUNT 為「報名幾場：折抵金額」 */
+const PRICE = { e0109:550, e0110:1050, e0120:750, e0122:450, e0123:550, e0130:550, e0131:550 };
+/* 報名表單「場次選擇」上的選項文字（照表單抄，方便使用者對照勾選） */
+const FORM_OPT = {
+ e0109:"1/9 (六) 漁人故事館｜漁塭導覽-親子海鮮料理 ｜ 550元/組",
+ e0110:"1/10 (日) 微棲所｜2027洋眉吐氣，創意寫春聯 ｜ 1050元/人",
+ e0120:"1/20(三) 圍食堂｜金柑產地小旅行：金柑料理聚會 ｜ 750元/組",
+ e0122:"1/22(五) 歲末手作小旅行：新春手作點心(手作紅豆年糕&發粿) ｜ 450元/組",
+ e0123:"1/23(六) 歲末手作小旅行：稻草的祝福(稻草龜&紅龜粿) ｜ 550元/組",
+ e0130:"1/30(六) 親子年菜共煮｜鮑魚的故鄉：親子年菜海鮮料理 ｜ 550元/組",
+ e0131:"1/31(日) 窯灶廚房親子料理｜柴燒創意彩色湯圓 ｜ 550元/組"
+};
+/* 預先勾選場次：只是在表單網址後面加上選項文字，任何主機都能用；
+   若表單選項文字改了，這裡要跟著改，否則表單會照常打開、只是不會自動勾選 */
+const FORM_BASE = "https://docs.google.com/forms/d/e/1FAIpQLScVxDATAw6QRewnyVtDGdUQ09Qyq9GR7OR086ft0v6nN8dFaQ/viewform", FORM_ENTRY = "entry.194037443";
+const formLink = ids => { const q = new URLSearchParams({usp:"pp_url"}); ids.forEach(id=>FORM_OPT[id] && q.append(FORM_ENTRY, FORM_OPT[id])); return FORM_BASE + "?" + q.toString(); };
+const UNIT = { e0110:"人" }; /* 沒寫的場次以「組」計價 */
+const priceText = id => PRICE[id]==null ? "費用待公告" : `${PRICE[id].toLocaleString("en-US")} 元／${UNIT[id]||"組"}`;
+const DISCOUNT = { 2:100, 3:150, 4:200, 5:500, 6:null, 7:null };
+const MEMBER_OFF = 50; /* 微圍共創土地教育協會會員，每場折抵 */
+let member = false;
+
+/* 點菜選項：tags 對應 EVENTS 的 id（同一場可以出現在多個選項） */
+const ORDER = [
+ {k:"fish",  name:"魚", hint:"漁塭鮮蝦、壯圍鮑魚",       icon:"i0109",  evs:["e0109","e0130"]},
+ {k:"veg",   name:"菜", hint:"金柑入菜、蔬果染湯圓",     icon:"i0120", evs:["e0120","e0131"]},
+ {k:"kue",   name:"粿", hint:"年糕、發粿、紅龜粿、湯圓", icon:"i0122",    evs:["e0122","e0123","e0131"]},
+ {k:"notyet",name:"等等再吃", hint:"先動手：寫春聯、編稻草龜", icon:"i0110", evs:["e0110","e0123"]}
+];
+/* ========= 以下為版面程式，一般不需修改 ========= */
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const byId = id => EVENTS.find(e => e.id === id);
+const $=id=>document.getElementById(id);
+const table=$("table"),card=$("card"),chips=$("chips"),axes=$("axes");
+let current = (EVENTS.find(e=>!isEnded(e))||EVENTS[0]).id, filter = "all";
+
+
+
+/* 照片在桌上的位置：角度（0＝右、90＝下）與照片 */
+/* 七道菜等距排成正圓：角度間隔 360/7 */
+const SPOT = {e0123:-135.5, e0109:-85.4, e0130:-35.5, e0131:16.6, e0110:72.4, e0122:123.0, e0120:174.5};
+const CENTER_TEXT = "今年想吃<br>哪一道？", CENTER_HINT = "點圓圈看活動";
+function drawTable(){
+  const cx=50.64, cy=48.18, rx=19.74, ry=21.79; /* 同一個半徑（237px／1200）換算成寬、高百分比 */
+  let h = `<img class="bg" src="img/table.webp" alt="" width="1200" height="1087"><div class="center"><img src="img/logo_w.webp" alt="" width="293" height="272"><b>${CENTER_TEXT}</b><small>${CENTER_HINT}</small></div>`;
+  EVENTS.forEach((e,i)=>{
+    const a = (SPOT[e.id] ?? 0) * Math.PI/180, x = cx + rx*Math.cos(a), y = cy + ry*Math.sin(a);
+    const end=isEnded(e);
+    h += `<button class="plate${end?" ended":""}" type="button" data-id="${e.id}" data-axis="${e.axis}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--c:${AXES[e.axis].c};--i:${i}" aria-label="${esc(e.date+" "+e.dishName+"："+e.title)}"><img src="img/p${e.id.slice(1)}.webp" alt="">${end?'<span class="endlbl">已結束</span>':""}</button>`;
+  });
+  table.innerHTML = h;
+}
+
+function drawCard(){
+  const e = byId(current), ax = AXES[e.axis], i = EVENTS.indexOf(e);
+  card.style.setProperty("--c", ax.c); card.style.setProperty("--t", ax.t);
+  const sched = e.sched.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
+  const cta = isEnded(e) ? `<span class="btn ended" aria-disabled="true">本場活動已結束</span>` : `<button class="btn" type="button" data-add="${e.id}">我要報名：加入年菜單</button>`;
+  card.innerHTML = `<span class="tag"><img src="img/i${e.id.slice(1)}.webp" alt="">${esc(ax.name)}</span>
+    <h2>${esc(e.title)}</h2>
+    <div class="when">2027/${esc(e.date)}（${esc(e.wd)}）${isEnded(e)?ENDTAG:""}</div>
+    <dl class="meta"><dt>主辦</dt><dd>${esc(e.host)}</dd><dt>地點</dt><dd>${esc(e.place)}</dd><dt>帶領</dt><dd>${esc(e.teacher)}</dd><dt>費用</dt><dd>${esc(priceText(e.id))}</dd></dl>
+    <ul class="sched">${sched}</ul>
+    <div class="cta">${cta}<button class="ghost" type="button" data-open="${e.id}">完整介紹</button>
+      <span style="flex:1"></span>
+      <button class="nav" data-step="-1" aria-label="上一道菜">‹</button>
+      <span class="note">${i+1} / ${EVENTS.length}</span>
+      <button class="nav" data-step="1" aria-label="下一道菜">›</button></div>
+    <p class="note">加入年菜單後，可以再點其他場次，一起計算多場次優惠，再一次送出報名。</p>`;
+  if(typeof syncAddBtns==="function") syncAddBtns();
+}
+
+function drawChips(){
+  const all = [["all","全部七道菜","#3a5b74"], ...Object.entries(AXES).map(([k,a])=>[k,a.name,a.c])];
+  chips.innerHTML = all.map(([k,n,c])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}" style="--c:${c}"><i></i>${esc(n)}</button>`).join("");
+}
+
+function drawAxes(){
+  axes.innerHTML = Object.entries(AXES).map(([k,a])=>{
+    const rows = EVENTS.filter(e=>e.axis===k).map(e=>`<button data-go="${e.id}"><b>${esc(e.date)}（${esc(e.wd)}）</b><span>${esc(e.title)}${isEnded(e)?ENDTAG:""}</span></button>`).join("");
+    return `<div class="axis" style="--c:${a.c};--t:${a.t}"><h3><img src="img/${a.label}.webp" alt="${esc(a.name)}" height="44"></h3><p>${esc(a.desc)}</p>${rows}</div>`;
+  }).join("");
+}
+
+function syncPlates(){ table.querySelectorAll(".plate").forEach(p=>{
+  p.classList.toggle("on", p.dataset.id===current);
+  p.classList.toggle("dim", filter!=="all" && p.dataset.axis!==filter); }); }
+function select(id){ if(id===current) return; current = id; syncPlates(); drawCard(); }
+function render(){ drawChips(); syncPlates(); drawCard(); }
+
+table.addEventListener("click", ev=>{ const p = ev.target.closest(".plate"); if(!p) return; table.classList.add("touched"); select(p.dataset.id);
+  if(matchMedia("(max-width:860px)").matches) card.scrollIntoView({behavior:"smooth",block:"start"}); });
+card.addEventListener("click", ev=>{ const b = ev.target.closest("[data-step]"); if(!b) return;
+  const list = EVENTS.filter(e=>filter==="all"||e.axis===filter); const pool = list.length?list:EVENTS;
+  let i = pool.findIndex(e=>e.id===current); i = (i + +b.dataset.step + pool.length) % pool.length; select(pool[i].id); });
+chips.addEventListener("click", ev=>{ const b = ev.target.closest("[data-f]"); if(!b) return; filter = b.dataset.f;
+  if(filter!=="all" && byId(current).axis!==filter) current = EVENTS.find(e=>e.axis===filter).id; render(); });
+axes.addEventListener("click", ev=>{ const b = ev.target.closest("[data-go]"); if(b) openDetail(b.dataset.go); });
+document.addEventListener("keydown", ev=>{ if(ev.target.closest("input,textarea")) return;
+  if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){ if(!ev.target.closest(".hero")) return; card.querySelector(`[data-step="${ev.key==="ArrowRight"?1:-1}"]`)?.click(); }});
+
+/* 點菜 */
+const slip=$("slip"), count=$("count"), copied=$("copied");
+const picked = new Set(); /* 已點的場次 id */
+const dishes=$("dishes");
+dishes.innerHTML = EVENTS.map(e=>{ const ax=AXES[e.axis], n=e.id.slice(1);
+  const end=isEnded(e);
+  return `<button class="dish${end?" ended":""}" type="button" data-ev="${e.id}" aria-pressed="false" ${end?'aria-disabled="true"':""} style="--c:${ax.c};--t:${ax.t}"><img src="img/p${n}.webp" alt=""><div><b>${esc(e.date)}（${esc(e.wd)}）・${esc(ax.name)}</b><span>${esc(e.title)}</span></div><div class="pr">${end?ENDTAG:esc(priceText(e.id))}<br>${end?"":'<i class="ck">✓</i>'}</div></button>`; }).join("");
+const chosen = () => EVENTS.filter(e=>picked.has(e.id));
+function syncOrder(){
+  dishes.querySelectorAll("[data-ev]").forEach(b=>b.setAttribute("aria-pressed", picked.has(b.dataset.ev)));
+  drawSlip(); syncAddBtns();
+}
+function syncAddBtns(){ document.querySelectorAll("[data-add]").forEach(b=>{ const on=picked.has(b.dataset.add); b.textContent = on ? "已在年菜單，去看看" : "我要報名：加入年菜單"; }); }
+function addToOrder(id){
+  if(isEnded(byId(id))) return;
+  picked.add(id); syncOrder();
+  if(dlg.open) dlg.close();
+  const box=$("slipbox"); $("order").scrollIntoView({behavior:"smooth"});
+  box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+}
+function drawSlip(){
+  const list = chosen();
+  count.textContent = `${list.length} 道`; $("stampn").textContent = list.length; const nc=$("navcount"); if(nc) nc.textContent=list.length;
+  drawBill(list);
+  const su=$("signup"); su.href = formLink(list.map(e=>e.id)); su.style.display = list.length ? "" : "none";
+  const ZH=["一","二","三","四","五","六","七"];
+  slip.innerHTML = list.length ? `<ol>${list.map((e,i)=>`<li style="--c:${AXES[e.axis].c};--t:${AXES[e.axis].t}"><b><span class="no">第${ZH[i]}道</span>${esc(e.date)}（${esc(e.wd)}）</b><div>${esc(e.dishName)}<em>${esc(AXES[e.axis].name)}</em></div><span style="display:flex;gap:6px"><button type="button" data-go="${e.id}">看介紹</button><button type="button" class="rm" data-rm="${e.id}" aria-label="從年菜單移除 ${esc(e.date)}">×</button></span></li>`).join("")}</ol>` : `<p class="empty">還沒點菜喔，先從左邊挑一樣吧。</p>`;
+  copied.textContent = "";
+}
+function drawBill(list){
+  const n=list.length, bill=$("bill");
+  if(!n){ bill.innerHTML=""; return; }
+  const prices=list.map(e=>PRICE[e.id]), known=prices.every(v=>typeof v==="number");
+  const sub=known?prices.reduce((a,b)=>a+b,0):null;
+  const disc=n>=2?DISCOUNT[n]:0, memOff=member?MEMBER_OFF*n:0;
+  const nt = n=>"NT$ "+n.toLocaleString("en-US");
+  const next=DISCOUNT[n+1];
+  let rows="";
+  if(known) rows+=`<div><span>報名費小計（${n} 場）</span><b>${nt(sub)}</b></div>`;
+  if(n>=2) rows+= disc==null?`<div><span>多場次優惠（${n} 場）</span><b>待公告</b></div>`:`<div class="off"><span>多場次優惠（${n} 場）</span><b>−${nt(disc)}</b></div>`;
+  if(member) rows+=`<div class="off"><span>協會會員（${MEMBER_OFF} 元 × ${n} 場）</span><b>−${nt(memOff)}</b></div>`;
+  if(known && disc!=null) rows+=`<div class="tot"><span>預估費用</span><b>${nt(sub-disc-memOff)}</b></div>`;
+  else rows+=`<div class="note">部分場次費用待公告，實際金額以報名表單為準。</div>`;
+  const tips=[];
+  if(typeof next==="number") tips.push(`再點 1 道，多場次優惠可折抵 ${next} 元`);
+  if(n<3) tips.push(`參加 3 場可集卡，到合作店家消費兌換一份餐點或點心`); else tips.push(`已達 3 場，可參加節慶集卡回饋`);
+  bill.innerHTML=`<div class="bill">${rows}</div><label class="mem"><input type="checkbox" id="member" ${member?"checked":""}>我是微圍共創土地教育協會會員</label><div class="nudge">${tips.map(esc).join("<br>")}</div><p class="note">${list.some(e=>UNIT[e.id]==="人")?"1/10 寫春聯以每人計價，其餘場次以每組計價。":""}多場次優惠限同一組參與者使用；會員優惠限本人報名及參與。</p><div class="formhint">報名表單會開在新分頁，並已幫你勾好以下場次（請在表單上再確認一次）：${list.map(e=>`<b>☑ ${esc(FORM_OPT[e.id]||e.date)}</b>`).join("")}</div>`;
+}
+$("bill").addEventListener("change", ev=>{ if(ev.target.id==="member"){ member=ev.target.checked; drawBill(chosen()); } });
+dishes.addEventListener("click", ev=>{ const b = ev.target.closest("[data-ev]"); if(!b) return; const id=b.dataset.ev; if(isEnded(byId(id))) return;
+  picked.has(id) ? picked.delete(id) : picked.add(id); syncOrder(); });
+document.addEventListener("click", ev=>{ const b=ev.target.closest("[data-add]"); if(b) addToOrder(b.dataset.add); });
+slip.addEventListener("click", ev=>{ const r = ev.target.closest("[data-rm]"); if(r){ picked.delete(r.dataset.rm); syncOrder(); return; } const b = ev.target.closest("[data-go]"); if(b) openDetail(b.dataset.go); });
+$("clear").addEventListener("click", ()=>{ picked.clear(); syncOrder(); });
+$("copy").addEventListener("click", async ()=>{ const list = chosen(); if(!list.length){ copied.textContent="先點菜再複製喔。"; return; }
+  const link = location.href.split("#")[0];
+  const txt = "這是我的壯圍年菜單✨｜\n2027 來壯圍.ᐟ 慶團圓.ᐟ 過好年🧨\n\n" + list.map(e=>`・${e.date}（${e.wd}）${e.title}`).join("\n") + "\n\n一起出發嗎？\n活動資訊與報名👉 " + link;
+  try{ await navigator.clipboard.writeText(txt); copied.textContent="已複製，可以貼給家人朋友！"; }catch(err){ copied.textContent="這個瀏覽器不能自動複製，請手動選取文字。"; } });
+syncOrder();
+
+/* 活動畫廊與詳細介紹 */
+const track=$("track"), dlg=$("detail"), dcontent=$("dcontent");
+track.innerHTML = EVENTS.map(e=>{ const ax=AXES[e.axis], n=e.id.slice(1);
+  return `<button class="gcard${isEnded(e)?" ended":""}" type="button" data-open="${e.id}" style="--c:${ax.c};--t:${ax.t}"><div class="ph"><img class="p" src="img/p${n}.webp" alt=""><img class="i" src="img/i${n}.webp" alt=""></div><div class="tx"><span class="d">2027/${esc(e.date)}（${esc(e.wd)}）・${esc(ax.name)}${isEnded(e)?ENDTAG:""}</span><h3>${esc(e.title)}</h3><span class="more">看完整介紹 ›</span></div></button>`; }).join("")
+ + `<button class="gcard about" type="button" data-open="about" style="--t:var(--navy)"><div class="ph"><img class="p" src="img/logo_w.webp" alt=""></div><div class="tx"><span class="d">關於我們</span><h3>在地社群夥伴</h3><span class="more">認識串聯的夥伴 ›</span></div></button>`;
+const partnerHTML = names => names.map(n=>{ const p=PARTNERS[n]||{};
+  return `<div class="pt"><b>${esc(n)}</b><span>${esc(p.where||"")}</span>${p.text?`<p>${esc(p.text)}</p>`:`<p class="todo">介紹文字待提供</p>`}</div>`; }).join("");
+let openId=null;
+function openDetail(id){
+  openId=id;
+  if(id==="about"){
+    dlg.style.setProperty("--c","#3a5b74");
+    dcontent.innerHTML = `<div class="dhead"><img src="img/logo_w.webp" alt="" style="border-radius:0;background:#3a5b74;padding:10px"><div><span class="d">關於我們</span><h2 id="dtitle">在地社群夥伴</h2></div></div><div class="dbody"><p class="lead">${esc(ABOUT)}</p><h3>串聯夥伴</h3>${partnerHTML(Object.keys(PARTNERS))}</div>`;
+  } else {
+    const e=byId(id), ax=AXES[e.axis], n=e.id.slice(1);
+    dlg.style.setProperty("--c",ax.c);
+    const sched=e.sched.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
+    const cta = isEnded(e) ? `<span class="btn ended" aria-disabled="true">本場活動已結束</span>` : FORM_URL ? `<button class="btn" type="button" data-add="${e.id}">我要報名：加入年菜單</button>` : `<span class="btn" aria-disabled="true">我要報名</span><span class="note">報名連結待填入</span>`;
+    const i=EVENTS.indexOf(e);
+    dcontent.innerHTML = `<div class="dhead"><img src="img/p${n}.webp" alt=""><div><span class="d">2027/${esc(e.date)}（${esc(e.wd)}）・${esc(ax.name)}${isEnded(e)?ENDTAG:""}</span><h2 id="dtitle">${esc(e.title)}</h2></div></div>
+     <div class="dbody">${e.intro?`<p class="lead">${esc(e.intro)}</p>`:""}
+      <dl class="meta"><dt>主辦</dt><dd>${esc(e.host)}</dd><dt>地點</dt><dd>${esc(e.place)}</dd><dt>帶領</dt><dd>${esc(e.teacher)}</dd><dt>費用</dt><dd>${esc(priceText(e.id))}</dd></dl>
+      <ul class="sched">${sched}</ul>
+      <div class="dfoot">${cta}<span class="dnav"><button class="nav" type="button" data-dstep="-1" aria-label="上一場">‹</button><span class="note">${i+1} / ${EVENTS.length}</span><button class="nav" type="button" data-dstep="1" aria-label="下一場">›</button></span></div>
+      <p class="note">加入年菜單後，可以再點其他場次，一起計算多場次優惠，再一次送出報名。</p>
+      <h3>這一場的在地夥伴</h3>${partnerHTML(e.partners||[])}</div>`;
+  }
+  syncAddBtns();
+  if(!dlg.open) dlg.showModal();
+  dlg.scrollTop=0;
+}
+document.addEventListener("click", ev=>{ const b=ev.target.closest("[data-open]"); if(b) openDetail(b.dataset.open); });
+dcontent.addEventListener("click", ev=>{ const b=ev.target.closest("[data-dstep]"); if(!b) return;
+  let i=EVENTS.findIndex(e=>e.id===openId); i=(i + +b.dataset.dstep + EVENTS.length)%EVENTS.length; openDetail(EVENTS[i].id); });
+$("dclose").addEventListener("click", ()=>dlg.close());
+dlg.addEventListener("click", ev=>{ if(ev.target===dlg) dlg.close(); });
+const gstep = d => { const w = track.querySelector(".gcard").getBoundingClientRect().width + 16; track.scrollBy({left:d*w, behavior:"smooth"}); };
+$("gprev").addEventListener("click", ()=>gstep(-1)); $("gnext").addEventListener("click", ()=>gstep(1));
+track.addEventListener("keydown", ev=>{ if(ev.key==="ArrowRight"){ev.preventDefault();gstep(1);} if(ev.key==="ArrowLeft"){ev.preventDefault();gstep(-1);} });
+
+/* 地圖 */
+const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+$("places").innerHTML = PLACES.map(p=>`<li><b>${esc(p.name)}</b><span class="ad">${esc(p.ad)}</span><span class="ds">${p.evs.map(id=>{const e=byId(id),ax=AXES[e.axis];return `<span style="--c:${ax.c};--t:${ax.t}">${esc(e.date)} ${esc(e.dishName)}</span>`;}).join("")}</span><a href="${gmap(p.q)}" target="_blank" rel="noopener">Google 地圖</a></li>`).join("");
+$("mframe").innerHTML = MYMAP_EMBED
+  ? `<iframe src="${esc(MYMAP_EMBED)}" title="活動地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mempty" style="z-index:-1"><div><b>地圖載入中</b>預覽環境無法顯示嵌入地圖，正式網站上就會出現。</div></div>`
+  : `<div class="mempty"><div><b>整合地圖位置</b>在 Google「我的地圖」建立含六個地點的地圖後，把嵌入網址貼進程式碼的 MYMAP_EMBED，這裡就會出現地圖。<br>右邊每個地點都可以直接開啟 Google 地圖導航。</div></div>`;
+
+/* 頁首：捲動後縮小並固定在上方 */
+const mast=$("mast"), mastsp=$("mastsp");
+const fitSpacer=()=>{ if(!mast.classList.contains("small")) mastsp.style.height = Math.max(0, mast.offsetHeight - 20) + "px"; };
+let small=false;
+const onScroll=()=>{ const y=scrollY; const want = small ? y>12 : y>48; if(want!==small){ small=want; mast.classList.toggle("small",small); } };
+addEventListener("scroll", onScroll, {passive:true});
+new ResizeObserver(fitSpacer).observe(mast); addEventListener("load", fitSpacer); fitSpacer(); onScroll();
+
+drawTable(); drawAxes(); render();
+}
+</script>
+</body>
+</html>
