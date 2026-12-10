@@ -284,12 +284,16 @@ dialog[open]{animation:rise .3s cubic-bezier(.2,.7,.3,1)}
 .places .ds{grid-column:1;display:flex;flex-wrap:wrap;gap:6px}
 .places .ds span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--t);white-space:nowrap}
 .places a{grid-column:2;grid-row:1/4;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:99px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
-@media(max-width:760px){.mlay{grid-template-columns:minmax(0,1fr)}}
+.places li{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.places li:hover{border-color:#3a5b7466}
+.places li.on{border-color:var(--navy);box-shadow:0 0 0 3px #3a5b7422}
+.places li:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+@media(max-width:760px){.mlay{grid-template-columns:minmax(0,1fr)}.mframe{position:sticky;top:64px;z-index:2}}
 </style>
 <section class="band map" id="map">
  <div class="wrap">
   <h2>活動地點地圖</h2>
-  <p class="sub">七場活動散落在壯圍的村落裡，出發前先看看怎麼走。</p>
+  <p class="sub">七場活動散落在壯圍的村落裡，點選地點就能在地圖上看位置，出發前先看看怎麼走。</p>
   <div class="mlay">
    <div class="mframe" id="mframe"></div>
    <ul class="places" id="places"></ul>
@@ -598,10 +602,16 @@ track.addEventListener("keydown", ev=>{ if(ev.key==="ArrowRight"){ev.preventDefa
 
 /* 地圖 */
 const gmap = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-$("places").innerHTML = PLACES.map(p=>`<li><b>${esc(p.name)}</b><span class="ad">${esc(p.ad)}</span><span class="ds">${p.evs.map(id=>{const e=byId(id),ax=AXES[e.axis];return `<span style="--c:${ax.c};--t:${ax.t}">${esc(e.date)} ${esc(e.dishName)}</span>`;}).join("")}</span><a href="${gmap(p.q)}" target="_blank" rel="noopener">Google 地圖</a></li>`).join("");
+const gembed = q => "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=15&output=embed";
+let mapOn = 0;
+function showPlace(i){ if(MYMAP_EMBED) return; mapOn=i; const f=$("mframe").querySelector("iframe"); if(f) f.src=gembed(PLACES[i].q);
+  $("places").querySelectorAll("li").forEach((li,j)=>li.classList.toggle("on", j===i)); }
+$("places").innerHTML = PLACES.map((p,i)=>`<li data-pi="${i}" tabindex="0" role="button" aria-label="在地圖上看 ${esc(p.name)}" class="${!MYMAP_EMBED&&i===0?"on":""}"><b>${esc(p.name)}</b><span class="ad">${esc(p.ad)}</span><span class="ds">${p.evs.map(id=>{const e=byId(id),ax=AXES[e.axis];return `<span style="--c:${ax.c};--t:${ax.t}">${esc(e.date)} ${esc(e.dishName)}</span>`;}).join("")}</span><a href="${gmap(p.q)}" target="_blank" rel="noopener">開啟導航</a></li>`).join("");
+$("places").addEventListener("click", ev=>{ if(ev.target.closest("a")) return; const li=ev.target.closest("[data-pi]"); if(li) showPlace(+li.dataset.pi); });
+$("places").addEventListener("keydown", ev=>{ const li=ev.target.closest("[data-pi]"); if(li && ev.target===li && (ev.key==="Enter"||ev.key===" ")){ ev.preventDefault(); showPlace(+li.dataset.pi); } });
 $("mframe").innerHTML = MYMAP_EMBED
   ? `<iframe src="${esc(MYMAP_EMBED)}" title="活動地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mempty" style="z-index:-1"><div><b>地圖載入中</b>預覽環境無法顯示嵌入地圖，正式網站上就會出現。</div></div>`
-  : `<div class="mempty"><div><b>整合地圖位置</b>在 Google「我的地圖」建立含六個地點的地圖後，把嵌入網址貼進程式碼的 MYMAP_EMBED，這裡就會出現地圖。<br>右邊每個地點都可以直接開啟 Google 地圖導航。</div></div>`;
+  : `<iframe src="${esc(gembed(PLACES[0].q))}" title="活動地點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mempty" style="z-index:-1"><div><b>地圖載入中</b>預覽環境無法顯示 Google 地圖，放到正式網站就會出現。</div></div>`;
 
 /* 頁首：捲動後縮小並固定在上方 */
 const mast=$("mast"), mastsp=$("mastsp");
