@@ -41,6 +41,8 @@ button:focus-visible,a:focus-visible,.plate:focus-visible{outline:3px solid #f5b
 .chip{min-height:40px;padding:6px 12px;font-size:14px;border-radius:99px;border:2px solid #3a5b7433;background:#fff8;color:#3a5b74;display:flex;align-items:center;gap:6px}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{background:#3a5b74;color:#fff;border-color:#3a5b74}
+.chip.signup{background:#b3312d;border-color:#b3312d;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 10px #b3312d33}
+.chip.signup:hover{background:#9a2925}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "fig" "card"}}
 .fig{position:relative;container-type:inline-size;aspect-ratio:1200/1087;width:100%;max-width:760px;margin:0 auto}
 @media(max-width:600px){.fig{width:calc(100% + 2*max(5vw,16px));max-width:none;margin-inline:calc(-1*max(5vw,16px))}}
@@ -106,7 +108,7 @@ button:focus-visible,a:focus-visible,.plate:focus-visible{outline:3px solid #f5b
 <header class="mast" id="mast">
  <div class="in">
   <h1><a href="#top"><img src="img/title.webp" alt="2027 01.09（六）～01.31（日）來壯圍！慶團圓！" width="900" height="263"></a></h1>
-  <nav aria-label="頁面導覽"><a href="#top">團圓桌</a><a href="#axesec">魚米迎春</a><a href="#gallery">年味小旅行</a><a href="#order">點菜報名</a><a href="#map">地圖</a></nav>
+  <nav aria-label="頁面導覽"><a href="#top">團圓桌</a><a href="#axesec">魚米迎春</a><a href="#gallery">年味小旅行</a><a href="#order">點菜報名</a><a href="#map">地圖</a><a href="https://forms.gle/g5Gnrs1Xdq9RaafY9" target="_blank" rel="noopener">報名表 ↗</a></nav>
   <a class="go" href="#order">年菜單 <b id="navcount">0</b></a>
   <img class="logo" src="img/logo.webp" alt="壯圍十八島 Zhuangwei Sip Pat Lah" width="520" height="141">
  </div>
@@ -318,7 +320,7 @@ footer .credit a{color:inherit;text-decoration:none;border-bottom:1px solid curr
   <dt>協辦單位</dt><dd>壯圍十八島、牛頭司耕牛小學堂、社團法人宜蘭縣微圍共創土地教育協會</dd>
   <dt>壯圍老屋合作單位</dt><dd>漁人故事館、圍食堂、微棲所、時光窩窩、很美咖啡廳、藏甜</dd>
  </dl>
- <p>日期、地點與費用以正式公告及報名表單為準。</p>
+ <p>日期、地點與費用以正式公告及報名表單為準。<a href="https://forms.gle/g5Gnrs1Xdq9RaafY9" target="_blank" rel="noopener" style="color:inherit">前往報名表單 ↗</a></p>
  <p class="credit">visual &amp; web design by <a href="https://midorinolab.com" target="_blank" rel="noopener">midorino lab.</a></p>
 </div></footer>
 
@@ -356,7 +358,7 @@ const EVENTS = [
   title:"漁人故事館｜漁塭導覽・親子海鮮料理",host:"壯圍十八島",place:"漁人故事館、牛頭司",teacher:"政佐、月真",
   sched:[["09:45–10:00","集合與報到"],["10:00–11:30","漁人故事館 食漁體驗導覽（海蝦篇）"],["11:30–12:00","大福植物散步走讀"],["12:30–13:30","牛頭司 親子共食：大灶海鮮米粉湯"],["13:30–14:30","料理手作：鮮蝦燒賣"]]},
  {id:"e0110",partners:["微棲所","時光窩窩"],intro:"過年期間最有氛圍的，莫過於寫春聯。在老屋裡寫一張自己的春聯，迎接羊年到來。",date:"1/10",wd:"日",axis:"luck",dish:"couplet",dishName:"春聯",
-  title:"微棲所｜2027 羊眉吐氣，創意寫春聯",host:"微棲所",place:"時光窩窩（待確認）",teacher:"寫字的人",
+  title:"微棲所｜2027 羊眉吐氣，創意寫春聯",host:"微棲所",place:"時光窩窩",teacher:"寫字的人",
   sched:[["14:00–15:00","書法講座分享會（大人限定）"],["","創意寫春聯活動"]]},
  {id:"e0120",partners:["圍食堂"],intro:"過年正是宜蘭金柑的盛產期。走訪產地，再一起動手做創意金柑料理與點心，營造過年的吉利氛圍。",date:"1/20",wd:"三",axis:"field",dish:"kumquat",dishName:"金柑",
   title:"圍食堂｜金柑產地小旅行：金柑料理聚會",host:"圍食堂",place:"礁溪林美 蘭陽金柑產地",teacher:"姿綺、金柑姊",
@@ -377,11 +379,11 @@ const EVENTS = [
 /* 社群夥伴介紹：依 2024 事業單位展版與 2026/11/19 介紹簡報改寫，請各單位確認；空白者待提供 */
 const PARTNERS = {
  "壯圍十八島": {where:"壯圍美城村・大福路二段335號3樓", text:"2016 年從一場島內移居開始，名字取自臺語「十八骰仔」，帶著擲骰子般的勇氣在壯圍落地生根。以空間實驗、風土餐桌、土地教育與社群行動四個方向，和在地家庭一起打造「微圍共創聚落」的生活品牌；也與牛頭司合作蓋起窯灶廚房。"},
- "微棲所":     {where:"壯圍大福村", text:"跨世代的棲息地。由社群以自立裝修打造的老屋空間，成為地方家庭聚會、親職分享與移居家庭的支持網絡；2025 年料理教室完工，持續發展農村風土與米食的工作坊。"},
+ "微棲所":     {where:"壯圍大福村・大福路一段236巷2径36號", text:"跨世代的棲息地。由社群以自立裝修打造的老屋空間，成為地方家庭聚會、親職分享與移居家庭的支持網絡；2025 年料理教室完工，持續發展農村風土與米食的工作坊。"},
  "圍食堂":     {where:"壯圍美城村・大福路二段335號1樓", text:"宜蘭壯圍的地方食堂，以台式串燒結合壯圍風土料理，隨季節把在地農漁物產做成限定串燒、壯圍鍋物與風土餐桌；也會配合節慶舉辦農友見面會，用食材帶大家認識壯圍。"},
  "牛頭司":     {where:"壯圍大福村・大福路一段122巷21號", text:"耕牛小學堂，以耕牛文化為核心的親子體驗農場。可以餵牛、幫牛梳毛、體驗犁田和牛柴烤爆米花，守護臺灣人與耕牛的共同記憶；窯灶廚房也在這裡，是年節米食與農村共食的空間。"},
  "漁人故事館": {where:"壯圍大福村・壯濱路六段368號", text:"由謝家父子經營。在壯圍養殖漁業因疫病沒落時，他們四處收集種貝，保存台灣九孔的一線生機，如今是東北部專業的九孔苗繁殖場，也養殖白蝦、石斑魚等，並把魚塭化為食魚教育與海洋教育的場域。"},
- "時光窩窩":   {where:"壯圍復興村・公館老街", text:"將老屋改造成攝影棚，結合攝影專長，辦理食物攝影、全家福攝影等與影像對話的活動。"},
+ "時光窩窩":   {where:"壯圍復興村・壯濱路二段115巷95號", text:"將老屋改造成攝影棚，結合攝影專長，辦理食物攝影、全家福攝影等與影像對話的活動。"},
  "真食感受":   {where:"壯圍大福村・大福路一段236巷2弄36號", text:"2015 年移居壯圍、從自然農法起步的地方食物設計青創團隊，以友善稻米與在地食材做四季米點心與米食餐點教學，也是這次串聯活動的主辦單位。"}
 };
 const ABOUT = "「來壯圍，食過年！慶團圓！」由真食感受米食工作坊主辦，串聯壯圍在地的社群夥伴，以過年的節慶感、節令的儀式感與風土的季節感，邀請大家走進壯圍的村落與餐桌。";
@@ -392,10 +394,10 @@ const MYMAP_EMBED = "";
 const PLACES = [
  {name:"漁人故事館", q:"宜蘭縣壯圍鄉大福村壯濱路六段368號", ad:"壯圍鄉大福村壯濱路六段368號", evs:["e0109","e0130"]},
  {name:"牛頭司・窯灶廚房", q:"宜蘭縣壯圍鄉大福村大福路一段122巷21號", ad:"壯圍鄉大福村大福路一段122巷21號", evs:["e0109","e0122","e0123","e0131"]},
- {name:"微棲所", q:"微棲所 宜蘭縣壯圍鄉大福村", ad:"壯圍鄉大福村（詳細地址待補）", evs:["e0122","e0123"]},
+ {name:"微棲所", q:"宜蘭縣壯圍鄉大福村大福路一段236巷2径36號", ad:"壯圍鄉大福村大福路一段236巷2径36號", evs:["e0122","e0123"]},
  {name:"圍食堂", q:"宜蘭縣壯圍鄉美城村大福路二段335號", ad:"壯圍鄉美城村大福路二段335號1樓", evs:["e0130"]},
- {name:"時光窩窩", q:"時光窩窩 宜蘭縣壯圍鄉公館", ad:"壯圍鄉復興村公館老街（詳細地址待補）", evs:["e0110"]},
- {name:"蘭陽金柑產地", q:"宜蘭縣礁溪鄉林美村", ad:"礁溪鄉林美村（集合地點待補）", evs:["e0120"]}
+ {name:"時光窩窩", q:"宜蘭縣壯圍鄉復興村壯濱路二段115巷95號", ad:"壯圍鄉復興村壯濱路二段115巷95號", evs:["e0110"]},
+ {name:"蘭陽金柑產地", q:"宜蘭縣礁溪鄉林美村", ad:"礁溪鄉林美村・蘭陽金柑產地", evs:["e0120"]}
 ];
 
 /* 報名費與優惠（依報名表單說明）：PRICE 未填的場次以 null 表示；DISCOUNT 為「報名幾場：折抵金額」 */
@@ -473,7 +475,7 @@ function drawCard(){
 
 function drawChips(){
   const all = [["all","全部七道菜","#3a5b74"], ...Object.entries(AXES).map(([k,a])=>[k,a.name,a.c])];
-  chips.innerHTML = all.map(([k,n,c])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}" style="--c:${c}"><i></i>${esc(n)}</button>`).join("");
+  chips.innerHTML = `<a class="chip signup" href="${esc(FORM_URL)}" target="_blank" rel="noopener">直接報名 ↗</a>` + all.map(([k,n,c])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}" style="--c:${c}"><i></i>${esc(n)}</button>`).join("");
 }
 
 function drawAxes(){
@@ -524,7 +526,7 @@ function drawSlip(){
   const list = chosen();
   count.textContent = `${list.length} 道`; $("stampn").textContent = list.length; const nc=$("navcount"); if(nc) nc.textContent=list.length;
   drawBill(list);
-  const su=$("signup"); su.href = formLink(list.map(e=>e.id)); su.style.display = list.length ? "" : "none";
+  const su=$("signup"); su.href = list.length ? formLink(list.map(e=>e.id)) : FORM_URL; su.textContent = list.length ? "用這份年菜單報名" : "已經想好了？直接填報名表";
   const ZH=["一","二","三","四","五","六","七"];
   slip.innerHTML = list.length ? `<ol>${list.map((e,i)=>`<li style="--c:${AXES[e.axis].c};--t:${AXES[e.axis].t}"><b><span class="no">第${ZH[i]}道</span>${esc(e.date)}（${esc(e.wd)}）</b><div>${esc(e.dishName)}<em>${esc(AXES[e.axis].name)}</em></div><span style="display:flex;gap:6px"><button type="button" data-go="${e.id}">看介紹</button><button type="button" class="rm" data-rm="${e.id}" aria-label="從年菜單移除 ${esc(e.date)}">×</button></span></li>`).join("")}</ol>` : `<p class="empty">還沒點菜喔，先從左邊挑一樣吧。</p>`;
   copied.textContent = "";
