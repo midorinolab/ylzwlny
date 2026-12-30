@@ -12,11 +12,11 @@
 </script>
 <title>2027 來壯圍.ᐟ 慶團圓.ᐟ 過好年🧨</title>
 <meta name="claude:search" content="壯圍歲末串聯活動的互動宣傳網頁雛形：全家圍坐團圓圓桌的插畫，桌上七張活動照片各代表一場一月活動，點選照片即翻開活動卡片，可依食魚、金柑、新春手作、農村米食四個主軸篩選。下方附活動總表與「點菜」小互動：選魚、菜、粿或想先動手，就排出一張自己的年菜單。風格為米色底、溫暖手繪插畫的活動頁。">
-<meta name="description" content="1/9～1/31 七場年味小旅行：食魚、呷菜、做粿、寫春聯，一月來壯圍過好年。1/22、1/23 已額滿，其他場次報名中！">
+<meta name="description" content="1/9～1/31 七場年味小旅行：食魚、呷菜、做粿、寫春聯，一月來壯圍過好年。1/9、1/22、1/23 已額滿，其他場次報名中！">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="壯圍十八島">
 <meta property="og:title" content="2027 來壯圍！慶團圓！過好年">
-<meta property="og:description" content="1/9～1/31 七場年味小旅行：食魚、呷菜、做粿、寫春聯，一月來壯圍過好年。1/22、1/23 已額滿，其他場次報名中！">
+<meta property="og:description" content="1/9～1/31 七場年味小旅行：食魚、呷菜、做粿、寫春聯，一月來壯圍過好年。1/9、1/22、1/23 已額滿，其他場次報名中！">
 <meta property="og:url" content="https://midorinolab.github.io/ylzwlny/">
 <meta property="og:image" content="https://midorinolab.github.io/ylzwlny/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible,.plate:focus-visible{outline:3px solid #f5b
 <section class="band hero" id="top">
  <div class="wrap stage">
   <div class="intro">
-   <p>食魚、呷菜、做粿、寫春聯🧧一月來壯圍，跟在地夥伴一起把年過得熱熱鬧鬧✨️ 點桌上的菜，挑你想參加的那一場吧.ᐟ<br><span class="fullnote">1/22、1/23 已額滿，其他場次報名中</span></p>
+   <p>食魚、呷菜、做粿、寫春聯🧧一月來壯圍，跟在地夥伴一起把年過得熱熱鬧鬧✨️ 點桌上的菜，挑你想參加的那一場吧.ᐟ<br><span class="fullnote">1/9、1/22、1/23 已額滿，其他場次報名中</span></p>
    <div class="chips" id="chips" role="group" aria-label="依主軸篩選"></div>
   </div>
   <div class="fig" id="table" role="group" aria-label="團圓圓桌，七道菜各代表一場活動"></div>
@@ -263,7 +263,7 @@ dialog[open]{animation:rise .3s cubic-bezier(.2,.7,.3,1)}
    </ul></div></details>
    <details><summary>報名優惠</summary><div class="in">
     <h4>多場次報名優惠</h4><p class="note">自由選擇有興趣的場次，各場費用加總後，依場次數量折抵：</p>
-    <p class="note">※ 1/22、1/23 已額滿，目前新報名最多可選 5 場。</p>
+    <p class="note">※ 1/9、1/22、1/23 已額滿，目前新報名最多可選 4 場。</p>
     <table><tbody>
      <tr><td>任選 2 場</td><td class="num">總價折抵 100 元</td></tr><tr><td>任選 3 場</td><td class="num">總價折抵 150 元</td></tr>
      <tr><td>任選 4 場</td><td class="num">總價折抵 300 元</td></tr><tr><td>任選 5 場</td><td class="num">總價折抵 600 元</td></tr>
@@ -275,7 +275,7 @@ dialog[open]{animation:rise .3s cubic-bezier(.2,.7,.3,1)}
     <h4>微圍協會會員專屬優惠</h4>
     <p>社團法人宜蘭縣微圍共創土地教育協會會員，每場次可享 50 元折抵，並可與多場次報名優惠同時使用。<span class="note">※ 限會員本人報名及參與使用。</span></p>
     <h4>費用試算範例</h4>
-    <p>報名 1/9 海鮮料理（550 元）及 1/30 鮑魚的故鄉（550 元）：</p>
+    <p>報名 1/30 鮑魚的故鄉（550 元）及 1/31 柴燒湯圓（550 元）：</p>
     <ul><li>一般民眾｜（550＋550）－100＝1,000 元</li><li>微圍協會會員｜（550＋550）－100－（50×2）＝900 元</li><li>早鳥報名（2027/1/1 前完成匯款與報名資料填寫），可再獲得 200 元微圍幣。</li></ul>
    </div></details>
    <details><summary>活動注意事項</summary><div class="in"><ul>
@@ -453,7 +453,7 @@ const todayStr = () => { if(TEST_TODAY) return TEST_TODAY; const d=new Date(); r
 const isEnded = e => { const [m,d]=e.date.split("/").map(Number); return todayStr() > `2027-${pad2(m)}-${pad2(d)}`; };
 const ENDTAG = `<span class="endtag">已結束</span>`;
 /* 報名額滿：把額滿場次的 id 填進來，整站會自動標示「已額滿」並停止加入年菜單；有人取消、要重新開放時，把該場 id 刪掉即可 */
-const FULL = ["e0122","e0123"];
+const FULL = ["e0109","e0122","e0123"];
 const isFull = e => FULL.includes(e.id);
 const isClosed = e => isEnded(e) || isFull(e);
 const statusTag = e => isEnded(e) ? ENDTAG : isFull(e) ? `<span class="endtag full">已額滿</span>` : "";
